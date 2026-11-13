@@ -1,0 +1,123 @@
+{
+  "description": "BeamML synthetic dataset: continuous beams analysed with an Euler-Bernoulli FEM solver",
+  "n_rows": 20000,
+  "seed": 42,
+  "units": "kN, m, kN.m, mm (deflection); E in GPa; I in m^4",
+  "sign_convention": "gravity loads; sagging moment +ve, hogging -ve; reactions +ve upward",
+  "padding": "spans beyond n_spans have L, I, w, P, aP = 0; supports beyond the last one have R, Msup = 0",
+  "encodings": {
+    "left_support": {
+      "0": "pinned/roller",
+      "1": "fixed",
+      "2": "free"
+    },
+    "right_support": {
+      "0": "pinned/roller",
+      "1": "fixed",
+      "2": "free"
+    },
+    "note": "interior supports are always pinned/roller; end 2 = free means an overhang/cantilever"
+  },
+  "serviceability_filter": "beams with max deflection > 0.01 x longest span were rejected (3784 rejected while sampling)",
+  "sampling": {
+    "span_probs": {
+      "1": 0.15,
+      "2": 0.3,
+      "3": 0.3,
+      "4": 0.25
+    },
+    "end_support_probs": [
+      0.45,
+      0.35,
+      0.2
+    ],
+    "materials_GPa": {
+      "200.0": 0.3,
+      "30.0": 0.25,
+      "25.0": 0.2,
+      "70.0": 0.15,
+      "11.0": 0.1
+    },
+    "ranges": {
+      "L": [
+        2.0,
+        10.0
+      ],
+      "I": [
+        0.0005,
+        0.01
+      ],
+      "w": [
+        5.0,
+        50.0
+      ],
+      "P": [
+        10.0,
+        150.0
+      ],
+      "aP": [
+        0.1,
+        0.9
+      ]
+    },
+    "p_udl_per_span": 0.8,
+    "p_point_load_per_span": 0.5,
+    "p_prismatic_I": 0.5,
+    "I_distribution": "log-uniform",
+    "aP": "point-load position / span length"
+  },
+  "inputs": [
+    "n_spans",
+    "E_GPa",
+    "left_support",
+    "right_support",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "w1",
+    "w2",
+    "w3",
+    "w4",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "aP1",
+    "aP2",
+    "aP3",
+    "aP4"
+  ],
+  "targets": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "Msup1",
+    "Msup2",
+    "Msup3",
+    "Msup4",
+    "Msup5",
+    "Msag1",
+    "Msag2",
+    "Msag3",
+    "Msag4",
+    "max_sagging_moment",
+    "max_hogging_moment",
+    "max_abs_shear",
+    "max_defl_down_mm",
+    "max_defl_up_mm"
+  ],
+  "target_notes": {
+    "R": "support reactions in order left to right (kN)",
+    "Msup": "bending moment at each support / beam end (kN.m); 0 at pinned and free ends",
+    "Msag": "largest sagging moment in each span (kN.m), 0 if the span has none",
+    "max_defl_down_mm": "largest downward deflection over the whole beam",
+    "max_defl_up_mm": "largest upward deflection (overhangs can lift)"
+  }
+}

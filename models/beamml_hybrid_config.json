@@ -1,0 +1,24 @@
+{
+    "project": "BeamML",
+    "architecture": "XGBoost + Multi-task Neural Network",
+    "model_selection": {
+        "deflection": "xgboost",
+        "bending_moment": "neural_network",
+        "shear": "xgboost",
+        "reactions": "neural_network",
+        "support_moments": "neural_network"
+    },
+    "postprocessing": {
+        "bending_moment_continuity": true,
+        "joint_force_moment_equilibrium": true,
+        "shear_consistency": "pending_validation"
+    },
+    "test_samples": 3000,
+    "mae": {
+        "deflection_mm": 0.5272,
+        "bending_moment_kNm": 8.2173,
+        "shear_force_kN": 6.2634,
+        "reactions_kN": 4.7707,
+        "fixed_end_moments_kNm": 7.0996
+    }
+}

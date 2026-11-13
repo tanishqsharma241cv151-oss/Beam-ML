@@ -1,0 +1,28 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+
+# BeamML repository cleanup
+_local_archive/
+.venv-gpu/
+*.pyc
+beamml_*.csv
+outputs/*.npz
+*.bak
