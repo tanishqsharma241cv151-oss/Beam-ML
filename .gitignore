@@ -26,3 +26,28 @@ _local_archive/
 beamml_*.csv
 outputs/*.npz
 *.bak
+
+# BeamML local development environments
+.venv/
+.venv-gpu/
+venv/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local backups
+_local_archive/
+beamml_final_before_*.py
+beamml_suite.py
+.gitignore.beamml_backup
+
+# Local editor settings
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp

@@ -84,6 +84,152 @@ Run the application:
 
     python -m streamlit run app.py
 
+
+<!-- BEAMML_FINAL_APP_V1 -->
+
+## Integrated BeamML Application
+
+BeamML provides a unified Streamlit dashboard for
+structural beam analysis, machine learning validation,
+preliminary RCC design, and multi-objective optimization.
+
+### Main Application
+
+The primary entry point is `beamml_final.py`.
+
+The application connects four computational components:
+
+1. **Finite Element Analysis:** Calculates structural
+   responses using a physics-based beam solver.
+2. **Machine Learning:** Predicts deflection, bending
+   moment, shear force, and support reactions.
+3. **Preliminary RCC Design:** Estimates beam dimensions,
+   flexural reinforcement, and stirrup requirements.
+4. **Multi-Objective Optimization:** Compares candidate
+   sections using concrete quantity, estimated steel
+   quantity, material cost, and embodied carbon.
+
+The optional Digital Twin prototype is an experimental extension and is not included in the main dashboard release. It is not required to run the integrated application.
+
+### Running the Dashboard
+
+Create and activate a Python virtual environment,
+then install the project dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Ensure the required trained model files are available.
+Some existing model files are managed using Git LFS:
+
+```bash
+git lfs install
+git lfs pull
+```
+
+Launch the application:
+
+```bash
+python -m streamlit run beamml_final.py
+```
+
+Open the local URL displayed by Streamlit.
+
+### Supported RCC Design Configuration
+
+The current RCC optimization engine uses:
+
+- Three continuous beam spans
+- Fixed left end and roller right end
+- Two interior vertical supports
+- M25 concrete and Fe415 reinforcement
+- Dead UDL, live UDL, and midspan live point loads
+- Eight live-load patterns
+- A simplified factored gravity-load combination
+- Candidate-based rectangular section optimization
+
+The general ML analysis module supports additional
+beam configurations, including one to four spans.
+
+### Design Outputs
+
+The integrated dashboard provides:
+
+- Selected preliminary RCC beam dimensions
+- Factored bending moment and shear force envelopes
+- Required and provided reinforcement estimates
+- Preliminary stirrup sizing and spacing
+- FEM-versus-ML structural response comparisons
+- Prediction error metrics
+- Structural physics-consistency diagnostics
+- Concrete and approximate reinforcement quantities
+- Estimated material costs and embodied carbon
+- Cost-carbon design alternatives
+- Downloadable HTML reports and CSV results
+
+### Example Optimization Results
+
+For the example three-span beam with 5 m spans,
+the implemented candidate search produced:
+
+| Objective | Selected Section |
+|---|---|
+| Minimum concrete volume | 250 x 500 mm |
+| Minimum estimated material cost | 230 x 550 mm |
+| Minimum estimated embodied carbon | 230 x 550 mm |
+
+The minimum-cost candidate produced approximately
+14.01% lower estimated material cost and 12.35%
+lower estimated embodied carbon relative to the
+300 x 450 mm reference section.
+
+These figures are based on illustrative unit rates
+and approximate reinforcement quantities. They
+are not verified construction cost estimates.
+
+### Automated Validation
+
+Run the existing consistency tests:
+
+```bash
+python tests/smoke_test.py
+```
+
+The smoke tests check:
+
+- Vertical force equilibrium
+- Bending moment continuity
+- Preliminary RCC design calculation execution
+- Candidate optimization consistency
+- Expected optimization selections
+- Material cost and carbon arithmetic
+
+These are software consistency tests, not complete
+validation against structural design standards.
+
+### Engineering and Research Limitations
+
+- RCC design checks are preliminary and incomplete.
+- Anchorage, lap lengths, reinforcement cutoffs,
+  complete load combinations, critical-section shear,
+  and long-term serviceability require further checks.
+- Steel quantities are comparative approximations,
+  not finalized bar bending schedules.
+- Material prices and emission factors are illustrative.
+- ML predictions may violate structural constraints
+  and can differ significantly from FEM.
+- The trained ML models are not guaranteed to be
+  faster than FEM for individual beam analyses.
+- The digital twin has been evaluated using
+  synthetic measurements, not real monitoring data.
+- The software is not approved for construction
+  or structural safety certification.
+
+BeamML is an academic engineering research and
+demonstration project.
+
+
 ## Project Structure
 
 - app.py — Streamlit application
